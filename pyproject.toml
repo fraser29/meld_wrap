@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "meld_wrap"
+version = "0.0.1"
+description = "Medical Imaginging Research structuring at KISPI"
+readme = "README.md"
+requires-python = ">=3.9.0"
+keywords = ["medical", "imaging", "mri", "meld", "epilepsy", "dicom"]
+authors = [
+    { name = "Fraser M. Callaghan", email = "fraser.callaghan@kispi.uzh.ch" }
+]
+dependencies = [
+    "hurahura>=0.2.5",
+    "ngawari>=0.1.21",
+    "spydcmtk>=1.2.30",
+    "pourewa>=0.1.1",
+]
+
+[project.scripts]
+meld_wrap = "src.meld_subject:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["meld_wrap"] 
